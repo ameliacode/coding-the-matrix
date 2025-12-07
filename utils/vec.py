@@ -13,7 +13,10 @@ def setitem(v, k, val):
 
 def equal(u, v):
     assert u.D == v.D
-    pass
+    for d in u.D:
+        if getitem(u, d) != getitem(v, d):
+            return False
+    return True
 
 
 def add(u, v):
@@ -23,7 +26,7 @@ def add(u, v):
 
 def dot(u, v):
     assert u.D == v.D
-    return sum([a * b for a, b in zip(u, v)])
+    return sum(getitem(u, d) * getitem(v, d) for d in u.D)
 
 
 def scalar_mul(v, alpha):
@@ -111,7 +114,7 @@ class Vec:
                 (
                     "{0:>{1}.{2}G}".format(v[k], wd[k], numdec)
                     if isinstance(v[k], int) or isinstance(v[k], float)
-                    else "{0:>{1}}".format(v[k], wd[k])
+                    else f"{str(v[k]):>{wd[k]}}"
                 )
                 for k in D_list
             ]
